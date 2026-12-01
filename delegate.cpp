@@ -84,7 +84,6 @@ bool Delegate::setCommittee(Committee *committee)
     return true;
 }
 
-
 int Delegate::getId() const
 {
     return m_id;

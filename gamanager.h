@@ -37,6 +37,8 @@ private:
     void sortAll();
     void createDelegateIds();
     void createSchoolIds();
+    void setSchoolsScores();
+    void setCommitteesScores();
 
 signals:
 };

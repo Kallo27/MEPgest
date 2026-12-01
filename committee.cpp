@@ -4,7 +4,7 @@
 Committee::Committee(const QString &name)
     : m_name(name),
     m_id(-1),
-    m_score(0)
+    m_score(0.0)
 {
     bool ok = false;
     const int number = name.section(' ', 0, 0).toInt(&ok);
@@ -34,12 +34,12 @@ void Committee::setId(int id)
     m_id = id;
 }
 
-int Committee::getScore() const
+double Committee::getScore() const
 {
     return m_score;
 }
 
-void Committee::setScore(int score)
+void Committee::setScore(double score)
 {
     m_score = score;
 }

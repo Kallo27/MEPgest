@@ -1,6 +1,7 @@
 #include "gamanager.h"
 
 #include <algorithm>
+#include <QHash>
 
 GAmanager::GAmanager(QObject *parent)
     : QObject{parent}
@@ -246,3 +247,38 @@ void GAmanager::createSchoolIds()
         ++currentSchoolId;
     }
 }
+
+void GAmanager::setSchoolsScores()
+{
+    QHash<School*, int> schoolCount;
+
+    for (Delegate *delegate : m_delegates) {
+        ++schoolCount[delegate->getSchool()];
+    }
+
+    for (School *school : m_schools) {
+        int count = schoolCount.value(school, 0);
+        if (count > 0)
+            school->setScore(1.0 / count);
+        else
+            qWarning() << "School" << school->getName() << "has no delegates.";
+    }
+}
+
+void GAmanager::setCommitteesScores()
+{
+    QHash<Committee*, int> committeeCount;
+
+    for (Delegate *delegate : m_delegates) {
+        ++committeeCount[delegate->getCommittee()];
+    }
+
+    for (Committee *committee : m_committees) {
+        int count = committeeCount.value(committee, 0);
+        if (count > 0)
+            committee->setScore(1.0 / count);
+        else
+            qWarning() << "Committee" << committee->getName() << "has no delegates.";
+    }
+}
+
