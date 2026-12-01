@@ -213,3 +213,36 @@ void GAmanager::sortAll()
 
 }
 
+void GAmanager::createDelegateIds()
+{
+    int currentCommitteeId = -1;   // -1 = no committee seen yet
+    int counter = 1;
+
+    for (Delegate *delegate : m_delegates) {
+        const int committeeId = delegate->getCommittee()->getId();
+
+        if (committeeId != currentCommitteeId) {
+            currentCommitteeId = committeeId;
+            counter = 1;
+        }
+
+        if (counter > 50) {
+            qWarning() << "Committee" << currentCommitteeId
+                       << "has more than 50 delegates.";
+        }
+
+        delegate->setId(committeeId * 100 + counter);
+
+        ++counter;
+    }
+}
+
+void GAmanager::createSchoolIds()
+{
+    int currentSchoolId = 1;
+
+    for (School *school : m_schools) {
+        school->setId(currentSchoolId);
+        ++currentSchoolId;
+    }
+}

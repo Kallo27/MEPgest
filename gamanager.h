@@ -35,7 +35,8 @@ private:
 
     void checkDuplicates();
     void sortAll();
-    void createIds();
+    void createDelegateIds();
+    void createSchoolIds();
 
 signals:
 };
